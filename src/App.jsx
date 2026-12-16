@@ -6,7 +6,6 @@ import {
   Code2,
   Cpu,
   ExternalLink,
-  Globe,
   Mail,
   MapPin,
   Menu,
@@ -528,14 +527,6 @@ export default function App() {
                       </div>
                     ))}
                   </div>
-
-                  <div className="chip-list">
-                    {founder.skills.map((skill) => (
-                      <span key={skill} className="chip">
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
                 </article>
               ))}
             </div>
@@ -572,21 +563,6 @@ export default function App() {
                     <span>
                       <small>Email</small>
                       <strong>{companyInfo.email}</strong>
-                    </span>
-                  </a>
-
-                  <a
-                    href={companyInfo.website}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="contact-row"
-                  >
-                    <span className="contact-row-icon">
-                      <Globe size={18} />
-                    </span>
-                    <span>
-                      <small>Website &amp; GitHub</small>
-                      <strong>mikadifo.com</strong>
                     </span>
                   </a>
 
@@ -682,14 +658,6 @@ export default function App() {
               Oryx<span>Dev</span>
             </span>
           </a>
-
-          <div className="footer-links">
-            {navLinks.map((link) => (
-              <a key={link.href} href={link.href}>
-                {link.label}
-              </a>
-            ))}
-          </div>
 
           <p className="footer-copy">
             © {new Date().getFullYear()} OryxDev. All rights reserved.

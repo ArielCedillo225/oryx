@@ -2,8 +2,8 @@ export const companyInfo = {
   name: 'OryxDev',
   founder: 'Michael Padilla',
   role: 'Founder & Full Stack Lead Developer',
-  location: 'Cuenca, Ecuador · Global Remote',
-  email: 'contact@mikadifo.com',
+  location: 'Global, Remote',
+  email: 'us.oryx.dev@gmail.com',
   website: 'https://mikadifo.com',
   github: 'https://mikadifo.com',
 }
