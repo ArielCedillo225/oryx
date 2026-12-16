@@ -494,6 +494,7 @@ export const founders = [
     ],
     skills: ['React', 'Node.js', 'TypeScript', 'Python', 'AWS EC2', 'MongoDB', 'Docker', 'Prismic'],
     link: { label: 'mikadifo.com', url: 'https://mikadifo.com' },
+    github: { label: 'github.com/Mikadifo', url: 'https://github.com/Mikadifo' },
   },
   {
     id: 'angel-cedillo',

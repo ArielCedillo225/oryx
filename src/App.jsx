@@ -20,7 +20,6 @@ import OryxLogo from './components/OryxLogo'
 import ProjectModal from './components/ProjectModal'
 import {
   companyInfo,
-  experienceTimeline,
   founders,
   heroMetrics,
   projectCategories,
@@ -41,7 +40,7 @@ const navLinks = [
   { label: 'Services', href: '#services' },
   { label: 'Projects', href: '#projects' },
   { label: 'Reviews', href: '#reviews' },
-  { label: 'Experience', href: '#experience' },
+  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -352,7 +351,18 @@ export default function App() {
                 <button
                   type="button"
                   className="btn btn-secondary"
-                  onClick={() => setShowAllProjects((prev) => !prev)}
+                  onClick={() => {
+                    if (showAllProjects) {
+                      setShowAllProjects(false)
+                      requestAnimationFrame(() => {
+                        document
+                          .getElementById('projects')
+                          ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                      })
+                    } else {
+                      setShowAllProjects(true)
+                    }
+                  }}
                 >
                   {showAllProjects
                     ? 'Show less'
@@ -450,7 +460,7 @@ export default function App() {
         </section>
 
         {/* About & Experience */}
-        <section id="experience" className="section">
+        <section id="about" className="section">
           <div className="container">
             <div className="section-header">
               <div className="section-kicker">About OryxDev</div>
@@ -476,16 +486,31 @@ export default function App() {
                       </div>
                     </div>
 
-                    {founder.link && (
-                      <a
-                        href={founder.link.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="project-ext-link"
-                      >
-                        {founder.link.label}
-                        <ExternalLink size={14} />
-                      </a>
+                    {(founder.link || founder.github) && (
+                      <div className="founder-links">
+                        {founder.link && (
+                          <a
+                            href={founder.link.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="project-ext-link"
+                          >
+                            {founder.link.label}
+                            <ExternalLink size={14} />
+                          </a>
+                        )}
+                        {founder.github && (
+                          <a
+                            href={founder.github.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="project-ext-link"
+                          >
+                            {founder.github.label}
+                            <ExternalLink size={14} />
+                          </a>
+                        )}
+                      </div>
                     )}
                   </div>
 
@@ -511,23 +536,6 @@ export default function App() {
                       </span>
                     ))}
                   </div>
-                </article>
-              ))}
-            </div>
-
-            <div className="timeline-grid">
-              {experienceTimeline.map((item) => (
-                <article key={`${item.org}-${item.period}`} className="timeline-item">
-                  <div className="timeline-top">
-                    <h3 className="timeline-role">{item.role}</h3>
-                    <span className="timeline-period">{item.period}</span>
-                  </div>
-                  <div className="timeline-org">{item.org}</div>
-                  <ul className="timeline-bullets">
-                    {item.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
-                    ))}
-                  </ul>
                 </article>
               ))}
             </div>
