@@ -115,7 +115,8 @@ export default function App() {
         body: JSON.stringify({
           name: formState.name.trim(),
           email: formState.email.trim(),
-          message: `[Project Type: ${formState.service}]\n\n${formState.message.trim()}`,
+          type: formState.service,
+          message: formState.message.trim(),
         }),
       })
 
