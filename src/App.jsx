@@ -14,7 +14,6 @@ import {
   ShoppingBag,
   Sparkles,
   Star,
-  Terminal,
   X,
 } from 'lucide-react'
 import OryxLogo from './components/OryxLogo'
@@ -39,28 +38,28 @@ const serviceIcons = {
 }
 
 const navLinks = [
-  { label: 'Servicios', href: '#servicios' },
-  { label: 'Proyectos', href: '#proyectos' },
-  { label: 'Reseñas', href: '#resenas' },
-  { label: 'Trayectoria', href: '#trayectoria' },
-  { label: 'Contacto', href: '#contacto' },
+  { label: 'Services', href: '#services' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Reviews', href: '#reviews' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Contact', href: '#contact' },
 ]
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [selectedCategory, setSelectedCategory] = useState('Todos')
+  const [selectedCategory, setSelectedCategory] = useState('All')
   const [activeProject, setActiveProject] = useState(null)
   const [reviewFilter, setReviewFilter] = useState('rated')
   const [formState, setFormState] = useState({
     name: '',
     email: '',
-    service: 'Desarrollo Web & SaaS',
+    service: 'Web & SaaS Development',
     message: '',
   })
   const [formSubmitted, setFormSubmitted] = useState(false)
 
   const filteredProjects =
-    selectedCategory === 'Todos'
+    selectedCategory === 'All'
       ? projects
       : projects.filter((project) => project.category === selectedCategory)
 
@@ -77,7 +76,7 @@ export default function App() {
     setFormState({
       name: '',
       email: '',
-      service: 'Desarrollo Web & SaaS',
+      service: 'Web & SaaS Development',
       message: '',
     })
   }
@@ -89,14 +88,14 @@ export default function App() {
       {/* Header */}
       <header className="site-header">
         <div className="container header-inner">
-          <a href="#inicio" className="brand-link">
+          <a href="#home" className="brand-link">
             <OryxLogo size={38} />
             <span className="brand-wordmark">
               Oryx<span>Dev</span>
             </span>
           </a>
 
-          <nav className="desktop-nav" aria-label="Navegación principal">
+          <nav className="desktop-nav" aria-label="Main navigation">
             {navLinks.map((link) => (
               <a key={link.href} href={link.href} className="nav-link">
                 {link.label}
@@ -105,15 +104,15 @@ export default function App() {
           </nav>
 
           <div className="header-actions">
-            <a href="#contacto" className="btn btn-primary btn-sm">
-              Iniciar Proyecto
+            <a href="#contact" className="btn btn-primary btn-sm">
+              Start a Project
               <ArrowRight size={16} />
             </a>
             <button
               type="button"
               className="mobile-menu-btn"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -133,11 +132,11 @@ export default function App() {
             </a>
           ))}
           <a
-            href="#contacto"
+            href="#contact"
             className="btn btn-primary"
             onClick={() => setMobileMenuOpen(false)}
           >
-            Iniciar Proyecto
+            Start a Project
             <ArrowRight size={16} />
           </a>
         </div>
@@ -145,39 +144,39 @@ export default function App() {
 
       <main>
         {/* Hero Section */}
-        <section id="inicio" className="hero-section">
+        <section id="home" className="hero-section">
           <div className="container hero-grid">
             <div>
               <div className="eyebrow">
                 <span className="eyebrow-dot" />
-                Estudio de Desarrollo de Software · 5.0★ en Upwork
+                Software Development Studio · 5.0★ on Upwork
               </div>
 
               <h1 className="hero-title">
-                Software moderno y{' '}
-                <span className="gradient-text">arquitectura web</span> diseñada para escalar.
+                Modern software and{' '}
+                <span className="gradient-text">web architecture</span> built to scale.
               </h1>
 
               <p className="hero-subtitle">
-                En <strong>OryxDev</strong> diseñamos y construimos aplicaciones web, plataformas
-                SaaS, tiendas e-commerce, sistemas IoT y pipelines de datos con estándares de
-                ingeniería comprobados en clientes globales y contratos 5.0★ en Upwork.
+                At <strong>OryxDev</strong>, we design and build web applications, SaaS platforms,
+                e-commerce stores, IoT systems, and data pipelines backed by proven engineering
+                standards, global clients, and 5.0★ Upwork contracts.
               </p>
 
               <div className="hero-cta-row">
-                <a href="#proyectos" className="btn btn-primary">
-                  Explorar Proyectos
+                <a href="#projects" className="btn btn-primary">
+                  Explore Projects
                   <ArrowRight size={17} />
                 </a>
-                <a href="#resenas" className="btn btn-secondary">
-                  Ver Reseñas 5.0★
+                <a href="#reviews" className="btn btn-secondary">
+                  View 5.0★ Reviews
                 </a>
               </div>
 
               <div className="hero-trust-row">
                 <span className="hero-trust-item">
                   <CheckCircle2 size={16} />
-                  12 contratos exitosos en Upwork
+                  12 successful Upwork contracts
                 </span>
                 <span className="hero-trust-item">
                   <CheckCircle2 size={16} />
@@ -185,7 +184,7 @@ export default function App() {
                 </span>
                 <span className="hero-trust-item">
                   <CheckCircle2 size={16} />
-                  Remoto Global
+                  Global Remote
                 </span>
               </div>
             </div>
@@ -196,12 +195,12 @@ export default function App() {
                   <OryxLogo size={42} />
                   <div>
                     <strong>OryxDev Engineering</strong>
-                    <span>Impacto real en producción</span>
+                    <span>Real impact in production</span>
                   </div>
                 </div>
                 <span className="status-pill">
                   <Sparkles size={13} />
-                  Disponible
+                  Available
                 </span>
               </div>
 
@@ -218,25 +217,23 @@ export default function App() {
               </div>
 
               <div className="hero-code-strip">
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                  <Terminal size={16} color="var(--cyan)" />
-                  <code>stack: React · TypeScript · Node · Go · AWS</code>
+                <span className="hero-stack-text">
+                  <strong>Stack:</strong> React · TypeScript · Node · AWS
                 </span>
-                <span style={{ color: 'var(--gray)', fontSize: '0.78rem' }}>v2026</span>
               </div>
             </div>
           </div>
         </section>
 
         {/* Services & Stack */}
-        <section id="servicios" className="section section-alt">
+        <section id="services" className="section section-alt">
           <div className="container">
             <div className="section-header">
-              <div className="section-kicker">Capacidades &amp; Ingeniería</div>
-              <h2 className="section-title">Soluciones end-to-end para productos digitales</h2>
+              <div className="section-kicker">What we offer</div>
+              <h2 className="section-title">End-to-end solutions for digital products</h2>
               <p className="section-desc">
-                Combinamos desarrollo full-stack, diseño de interfaces limpias y aseguramiento de
-                calidad para llevar ideas desde el prototipo hasta producción.
+                We combine full-stack development, clean interface design, and quality assurance to
+                take ideas from prototype to production.
               </p>
             </div>
 
@@ -273,20 +270,20 @@ export default function App() {
         </section>
 
         {/* Projects Showcase */}
-        <section id="proyectos" className="section">
+        <section id="projects" className="section">
           <div className="container">
             <div className="section-header-row">
               <div className="section-header" style={{ marginBottom: 0 }}>
-                <div className="section-kicker">Portafolio</div>
-                <h2 className="section-title">Proyectos y aplicaciones entregadas</h2>
+                <div className="section-kicker">Portfolio</div>
+                <h2 className="section-title">Delivered projects &amp; applications</h2>
                 <p className="section-desc">
-                  Plataformas web, sistemas IoT, tiendas e-commerce y soluciones gubernamentales
-                  construidas con resultados medibles.
+                  Web platforms, IoT systems, e-commerce stores, and government solutions built for
+                  measurable results.
                 </p>
               </div>
             </div>
 
-            <div className="filter-bar" role="tablist" aria-label="Filtrar proyectos por categoría">
+            <div className="filter-bar" role="tablist" aria-label="Filter projects by category">
               {projectCategories.map((category) => (
                 <button
                   key={category}
@@ -329,7 +326,7 @@ export default function App() {
                       className="project-link-btn"
                       onClick={() => setActiveProject(project)}
                     >
-                      Ver detalles
+                      View details
                       <ArrowRight size={15} />
                     </button>
 
@@ -352,15 +349,15 @@ export default function App() {
         </section>
 
         {/* Upwork Reviews */}
-        <section id="resenas" className="section section-alt">
+        <section id="reviews" className="section section-alt">
           <div className="container">
             <div className="section-header-row">
               <div className="section-header" style={{ marginBottom: 0 }}>
-                <div className="section-kicker">Reseñas Verificadas</div>
-                <h2 className="section-title">Clientes satisfechos en Upwork</h2>
+                <div className="section-kicker">Verified Reviews</div>
+                <h2 className="section-title">Satisfied clients on Upwork</h2>
                 <p className="section-desc">
-                  Testimonios reales de clientes internacionales en desarrollo web, overlays
-                  interactivos, UX/UI para IA y QA de software.
+                  Real testimonials from international clients across web development, interactive
+                  overlays, AI UX/UI, and software QA.
                 </p>
               </div>
 
@@ -370,14 +367,14 @@ export default function App() {
                   className={`filter-pill ${reviewFilter === 'rated' ? 'active' : ''}`}
                   onClick={() => setReviewFilter('rated')}
                 >
-                  Reseñas 5.0★ ({ratedCount})
+                  5.0★ Reviews ({ratedCount})
                 </button>
                 <button
                   type="button"
                   className={`filter-pill ${reviewFilter === 'all' ? 'active' : ''}`}
                   onClick={() => setReviewFilter('all')}
                 >
-                  Todos los Contratos ({upworkReviews.length})
+                  All Contracts ({upworkReviews.length})
                 </button>
               </div>
             </div>
@@ -386,13 +383,13 @@ export default function App() {
               <div className="upwork-score">
                 <div className="upwork-score-num">5.0</div>
                 <div>
-                  <div className="stars-row" aria-label="5 de 5 estrellas">
+                  <div className="stars-row" aria-label="5 out of 5 stars">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star key={i} size={18} fill="#FBBF24" stroke="#FBBF24" />
                     ))}
                   </div>
                   <div style={{ fontSize: '0.86rem', color: 'var(--gray)', marginTop: 4 }}>
-                    Promedio verificado en Upwork
+                    Verified Upwork average
                   </div>
                 </div>
               </div>
@@ -400,15 +397,15 @@ export default function App() {
               <div className="upwork-meta-stats">
                 <div className="upwork-stat">
                   <strong>{ratedCount} / {ratedCount}</strong>
-                  <span>Reseñas con 5.0★</span>
+                  <span>5.0★ rated reviews</span>
                 </div>
                 <div className="upwork-stat">
                   <strong>{upworkReviews.length}</strong>
-                  <span>Contratos entregados</span>
+                  <span>Contracts delivered</span>
                 </div>
                 <div className="upwork-stat">
                   <strong>100%</strong>
-                  <span>Confiabilidad y entrega</span>
+                  <span>Reliability &amp; delivery</span>
                 </div>
               </div>
             </div>
@@ -428,7 +425,7 @@ export default function App() {
                           {review.rating.toFixed(1)}
                         </span>
                       ) : (
-                        <span className="review-badge review-badge-contract">Verificado</span>
+                        <span className="review-badge review-badge-contract">Verified</span>
                       )}
                     </div>
 
@@ -455,14 +452,14 @@ export default function App() {
         </section>
 
         {/* About & Experience */}
-        <section id="trayectoria" className="section">
+        <section id="experience" className="section">
           <div className="container">
             <div className="section-header">
-              <div className="section-kicker">Sobre OryxDev</div>
-              <h2 className="section-title">Ingeniería liderada por resultados reales</h2>
+              <div className="section-kicker">About OryxDev</div>
+              <h2 className="section-title">Engineering driven by real outcomes</h2>
               <p className="section-desc">
-                OryxDev nace de la experiencia de {companyInfo.founder} desarrollando software
-                productivo para startups, agroindustria IoT, e-commerce y sector público.
+                OryxDev was founded from {companyInfo.founder}&apos;s experience building production
+                software for startups, agro-industrial IoT, e-commerce, and the public sector.
               </p>
             </div>
 
@@ -479,9 +476,9 @@ export default function App() {
                 </div>
 
                 <p style={{ color: 'var(--gray)', fontSize: '0.95rem', lineHeight: 1.7 }}>
-                  Enfoque obsesivo por la claridad del código, velocidad de entrega y experiencia de
-                  usuario. Desde plataformas IoT y APIs REST hasta rediseños web y aseguramiento de
-                  calidad para productos con inteligencia artificial.
+                  Relentless focus on code clarity, delivery speed, and user experience—spanning IoT
+                  platforms and REST APIs to web redesigns and quality assurance for AI-powered
+                  products.
                 </p>
 
                 <div className="honors-list">
@@ -515,24 +512,24 @@ export default function App() {
         </section>
 
         {/* Contact */}
-        <section id="contacto" className="section section-alt">
+        <section id="contact" className="section section-alt">
           <div className="container">
             <div className="section-header">
-              <div className="section-kicker">Contacto</div>
-              <h2 className="section-title">Construyamos tu próximo producto digital</h2>
+              <div className="section-kicker">Contact</div>
+              <h2 className="section-title">Let&apos;s build your next digital product</h2>
               <p className="section-desc">
-                Cuéntanos qué necesitas desarrollar — web app, SaaS, e-commerce, integración cloud
-                o QA — y te responderemos con una propuesta clara.
+                Tell us what you need to build—web app, SaaS, e-commerce, cloud integration, or
+                QA—and we&apos;ll get back to you with a clear proposal.
               </p>
             </div>
 
             <div className="contact-grid">
               <div className="contact-info-card">
                 <div>
-                  <h3 style={{ fontSize: '1.3rem', marginBottom: 8 }}>Canales directos</h3>
+                  <h3 style={{ fontSize: '1.3rem', marginBottom: 8 }}>Direct channels</h3>
                   <p style={{ color: 'var(--gray)', fontSize: '0.93rem' }}>
-                    Trabajamos de forma remota con empresas y emprendedores en Latinoamérica,
-                    Estados Unidos y Europa.
+                    We work remotely with companies and founders across Latin America, the United
+                    States, and Europe.
                   </p>
                 </div>
 
@@ -542,7 +539,7 @@ export default function App() {
                       <Mail size={18} />
                     </span>
                     <span>
-                      <small>Correo electrónico</small>
+                      <small>Email</small>
                       <strong>{companyInfo.email}</strong>
                     </span>
                   </a>
@@ -557,7 +554,7 @@ export default function App() {
                       <Globe size={18} />
                     </span>
                     <span>
-                      <small>Sitio web &amp; GitHub</small>
+                      <small>Website &amp; GitHub</small>
                       <strong>mikadifo.com</strong>
                     </span>
                   </a>
@@ -567,7 +564,7 @@ export default function App() {
                       <MapPin size={18} />
                     </span>
                     <span>
-                      <small>Ubicación</small>
+                      <small>Location</small>
                       <strong>{companyInfo.location}</strong>
                     </span>
                   </div>
@@ -577,12 +574,12 @@ export default function App() {
               <form className="contact-form" onSubmit={handleFormSubmit}>
                 <div className="form-row">
                   <div className="form-field">
-                    <label htmlFor="contact-name">Nombre</label>
+                    <label htmlFor="contact-name">Name</label>
                     <input
                       id="contact-name"
                       type="text"
                       required
-                      placeholder="Tu nombre o empresa"
+                      placeholder="Your name or company"
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                     />
@@ -593,7 +590,7 @@ export default function App() {
                       id="contact-email"
                       type="email"
                       required
-                      placeholder="nombre@empresa.com"
+                      placeholder="name@company.com"
                       value={formState.email}
                       onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                     />
@@ -601,13 +598,13 @@ export default function App() {
                 </div>
 
                 <div className="form-field">
-                  <label htmlFor="contact-service">Tipo de proyecto</label>
+                  <label htmlFor="contact-service">Project type</label>
                   <select
                     id="contact-service"
                     value={formState.service}
                     onChange={(e) => setFormState({ ...formState, service: e.target.value })}
                   >
-                    <option value="Desarrollo Web & SaaS">Desarrollo Web &amp; SaaS</option>
+                    <option value="Web & SaaS Development">Web &amp; SaaS Development</option>
                     <option value="E-Commerce & CMS">E-Commerce &amp; CMS</option>
                     <option value="IoT, APIs & Cloud">IoT, APIs &amp; Cloud</option>
                     <option value="QA Engineering & UX/AI Testing">
@@ -617,27 +614,26 @@ export default function App() {
                 </div>
 
                 <div className="form-field">
-                  <label htmlFor="contact-message">Cuéntanos sobre tu proyecto</label>
+                  <label htmlFor="contact-message">Tell us about your project</label>
                   <textarea
                     id="contact-message"
                     rows={4}
                     required
-                    placeholder="Objetivos, alcance estimado o enlace de referencia..."
+                    placeholder="Goals, estimated scope, or reference links..."
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                   />
                 </div>
 
                 <button type="submit" className="btn btn-primary">
-                  Enviar consulta
+                  Send inquiry
                   <ArrowRight size={17} />
                 </button>
 
                 {formSubmitted && (
                   <div className="form-success" role="status">
                     <CheckCircle2 size={18} />
-                    ¡Mensaje recibido! También puedes escribirnos directamente a{' '}
-                    {companyInfo.email}.
+                    Message received! You can also email us directly at {companyInfo.email}.
                   </div>
                 )}
               </form>
@@ -649,7 +645,7 @@ export default function App() {
       {/* Footer */}
       <footer className="site-footer">
         <div className="container footer-inner">
-          <a href="#inicio" className="brand-link">
+          <a href="#home" className="brand-link">
             <OryxLogo size={32} />
             <span className="brand-wordmark">
               Oryx<span>Dev</span>
@@ -665,7 +661,7 @@ export default function App() {
           </div>
 
           <p className="footer-copy">
-            © {new Date().getFullYear()} OryxDev. Todos los derechos reservados.
+            © {new Date().getFullYear()} OryxDev. All rights reserved.
           </p>
         </div>
       </footer>

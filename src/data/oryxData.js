@@ -2,7 +2,7 @@ export const companyInfo = {
   name: 'OryxDev',
   founder: 'Michael Padilla',
   role: 'Founder & Full Stack Lead Developer',
-  location: 'Cuenca, Ecuador · Remoto Global',
+  location: 'Cuenca, Ecuador · Global Remote',
   email: 'contact@mikadifo.com',
   website: 'https://mikadifo.com',
   github: 'https://mikadifo.com',
@@ -12,113 +12,113 @@ export const heroMetrics = [
   {
     value: '5.0',
     suffix: '★',
-    label: 'Calificación perfecta en reseñas verificadas de Upwork',
+    label: 'Perfect rating across verified Upwork reviews',
   },
   {
     value: '-90',
     suffix: '%',
-    label: 'Monitoreo manual con red IoT en InduCafexporto',
+    label: 'Manual monitoring reduced via IoT network at InduCafexporto',
   },
   {
     value: '-75',
     suffix: '%',
-    label: 'Tiempo de procesamiento en pipelines ETL gubernamentales',
+    label: 'Processing time cut in government ETL pipelines',
   },
   {
     value: '+40',
     suffix: '%',
-    label: 'Mejora de experiencia UX en rediseño AddressHate / DHR',
+    label: 'UX improvement from AddressHate / DHR redesign',
   },
 ]
 
 export const services = [
   {
     id: 'web-saas',
-    title: 'Desarrollo Web & SaaS',
+    title: 'Web & SaaS Development',
     description:
-      'Aplicaciones web rápidas, escalables y responsivas con React, Next.js, Astro, Vue, Node.js y Golang.',
+      'Fast, scalable, responsive web applications built with React, Next.js, Astro, Vue, and Node.js.',
     icon: 'Code2',
   },
   {
     id: 'ecommerce-cms',
-    title: 'E-Commerce & CMS Modernos',
+    title: 'E-Commerce & Modern CMS',
     description:
-      'Tiendas online a medida, paneles administrativos, gestión de pedidos e integración con Prismic, Firebase y WordPress.',
+      'Custom online stores, admin panels, order management, and integrations with Prismic, Firebase, and WordPress.',
     icon: 'ShoppingBag',
   },
   {
     id: 'iot-cloud',
-    title: 'IoT, Datos & Infraestructura Cloud',
+    title: 'IoT, Data & Cloud Infrastructure',
     description:
-      'Telemetría en tiempo real, visualización de datos, pipelines ETL, APIs RESTful y despliegues en AWS EC2 y Docker.',
+      'Real-time telemetry, data visualization, ETL pipelines, RESTful APIs, and deployments on AWS EC2 and Docker.',
     icon: 'Cpu',
   },
   {
     id: 'qa-ux',
     title: 'QA Engineering & UX/AI Testing',
     description:
-      'Pruebas funcionales en Web, iOS, Android y Desktop, auditorías de usabilidad UX y validación de flujos con IA.',
+      'Functional testing across Web, iOS, Android, and Desktop, UX usability audits, and AI workflow validation.',
     icon: 'ShieldCheck',
   },
 ]
 
 export const techStack = [
   {
-    group: 'Lenguajes',
-    items: ['TypeScript', 'JavaScript', 'Python', 'Golang', 'Java', 'Dart', 'C++', 'HTML5', 'CSS3'],
+    group: 'Languages',
+    items: ['TypeScript', 'JavaScript', 'Python', 'Java', 'Dart', 'C++', 'HTML5', 'CSS3'],
   },
   {
     group: 'Frameworks & UI',
     items: ['React', 'Next.js', 'Astro', 'Vue', 'Angular', 'Node.js', 'Express.js', 'Spring Boot', 'Tailwind CSS', 'Flutter'],
   },
   {
-    group: 'Datos & Cloud',
+    group: 'Data & Cloud',
     items: ['PostgreSQL', 'MySQL', 'SQL Server', 'MongoDB', 'Firebase', 'Supabase', 'AWS EC2'],
   },
   {
-    group: 'DevOps & Herramientas',
+    group: 'DevOps & Tools',
     items: ['Docker', 'GitHub Actions', 'Vercel', 'Prismic', 'Power Apps', 'Figma', 'Power BI', 'Grafana', 'QGIS'],
   },
 ]
 
 export const projectCategories = [
-  'Todos',
+  'All',
   'Web & SaaS',
   'E-Commerce',
-  'IoT & Datos',
-  'Gobierno & Enterprise',
+  'IoT & Data',
+  'Gov & Enterprise',
   'Upwork Dev',
 ]
 
 export const projects = [
   {
     id: 'inducafexporto-iot',
-    title: 'Plataforma IoT & SaaS de Telemetría Cafetalera',
+    title: 'IoT & SaaS Coffee Telemetry Platform',
     client: 'InduCafexporto SAS',
-    category: 'IoT & Datos',
-    impact: '-90% monitoreo manual',
+    category: 'IoT & Data',
+    impact: '-90% manual monitoring',
     summary:
-      'Ecosistema completo de sensores IoT en tiempo real, aplicación web SaaS de visualización de telemetría y app móvil para gestión de cultivos.',
+      'End-to-end real-time IoT sensor ecosystem, SaaS telemetry web application, and mobile app for field crop management.',
     highlights: [
-      'Red de sensores IoT en tiempo real para plantaciones de café de especialidad, reduciendo el monitoreo manual en un 90%.',
-      'Aplicación web SaaS para procesar y visualizar datos de telemetría, disminuyendo el uso de recursos en un 50%.',
-      'Aplicación móvil para monitoreo de cultivos y enfermedades en campo, incrementando la eficiencia operativa en un 75%.',
+      'Real-time IoT sensor network for specialty coffee plantations, reducing manual monitoring by 90%.',
+      'SaaS web application to process and visualize telemetry data, cutting resource usage by 50%.',
+      'Mobile app for field crop and disease monitoring, boosting operational efficiency by 75%.',
     ],
-    stack: ['IoT', 'SaaS Web App', 'Mobile App', 'Telemetría', 'Real-time Data'],
+    stack: ['IoT', 'SaaS Web App', 'Mobile App', 'Telemetry', 'Real-time Data'],
     links: [{ label: 'cafexporto.com', url: 'https://cafexporto.com/' }],
   },
   {
     id: 'addresshate-dhr',
-    title: 'Rediseño Web & Arquitectura Prismic CMS',
+    title: 'Web Redesign & Prismic CMS Architecture',
     client: 'AddressHate & Digital Hate Review',
     category: 'Web & SaaS',
-    impact: '+40% mejora UX',
+    impact: '+40% UX improvement',
     summary:
-      'Rediseño integral y migración de arquitectura de contenidos sobre Prismic CMS para plataformas digitales de alto tráfico editorial.',
+      'Full redesign and content architecture migration onto Prismic CMS for high-traffic editorial digital platforms.',
     highlights: [
-      'Implementación completa de rediseño basado en Prismic CMS, elevando la experiencia de usuario (UX) en un 40%.',
-      'Arquitectura modular optimizada para velocidad de carga, legibilidad y mantenimiento ágil por el equipo editorial.',
-      'Diseño responsive adaptable a dispositivos móviles y escritorio.',
+      'Complete Prismic CMS redesign implementation, lifting user experience (UX) by 40%.',
+      'Modular architecture optimized for load speed, readability, and agile editorial maintenance.',
+      'Responsive design tailored seamlessly for both mobile and desktop devices.',
     ],
     stack: ['Prismic CMS', 'React', 'Tailwind CSS', 'UX Redesign'],
     links: [
@@ -128,48 +128,48 @@ export const projects = [
   },
   {
     id: 'giftlabba-ecommerce',
-    title: 'GiftLabBA — Plataforma E-Commerce Full Stack',
+    title: 'GiftLabBA — Full Stack E-Commerce Platform',
     client: 'GiftLabBA',
     category: 'E-Commerce',
-    impact: 'Tienda + Admin Panel',
+    impact: 'Storefront + Admin Panel',
     summary:
-      'Diseño y desarrollo de una plataforma e-commerce completa con catálogo interactivo, gestión de pedidos y panel administrativo en la nube.',
+      'Design and development of a complete e-commerce platform featuring an interactive catalog, order management, and cloud admin dashboard.',
     highlights: [
-      'Desarrollo de storefront responsivo con React, TypeScript y Tailwind CSS.',
-      'Panel de administración para catálogo, inventario y seguimiento de órdenes en tiempo real.',
-      'Integración con Firebase Storage para gestión multimedia segura y escalable.',
+      'Responsive storefront built with React, TypeScript, and Tailwind CSS.',
+      'Admin panel for real-time catalog, inventory, and order tracking.',
+      'Firebase Storage integration for secure, scalable media management.',
     ],
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Firebase Storage'],
     links: [],
   },
   {
     id: 'moneymoon-tracker',
-    title: 'MoneyMoon — Tracker Financiero Web',
-    client: 'Proyecto Propio',
+    title: 'MoneyMoon — Personal Finance Web Tracker',
+    client: 'In-House Project',
     category: 'Web & SaaS',
-    impact: 'CSV + Backend Go',
+    impact: 'CSV + Go Backend',
     summary:
-      'Aplicación web de control financiero personal con procesamiento automatizado de transacciones CSV y arquitectura backend de alto rendimiento.',
+      'Personal finance tracking web application with automated CSV transaction processing and a high-performance backend architecture.',
     highlights: [
-      'Frontend ultrarrápido construido con Astro, TypeScript y Tailwind CSS.',
-      'Servicios backend en Golang conectados a MongoDB para ingesta y análisis de movimientos CSV.',
-      'Visualización clara de ingresos, egresos y categorización financiera.',
+      'Ultra-fast frontend built with Astro, TypeScript, and Tailwind CSS.',
+      'Golang backend services connected to MongoDB for CSV transaction ingestion and analysis.',
+      'Clear visualization of income, expenses, and financial categorization.',
     ],
     stack: ['Astro', 'Golang', 'MongoDB', 'TypeScript', 'Tailwind CSS'],
     links: [],
   },
   {
     id: 'taurustech-gov',
-    title: 'Portales Gubernamentales & Pipeline ETL',
+    title: 'Government Portals & ETL Pipeline',
     client: 'TaurusTech · GAD Cuenca & EMOV EP',
-    category: 'Gobierno & Enterprise',
-    impact: '-75% tiempo ETL',
+    category: 'Gov & Enterprise',
+    impact: '-75% ETL time',
     summary:
-      'Modernización de portales institucionales, ingeniería de pipelines ETL para datos públicos y optimización de telefonía interna.',
+      'Modernization of institutional portals, ETL pipeline engineering for public data, and internal telephony optimization.',
     highlights: [
-      'Actualización de CMS y rediseño de sitio web gubernamental, aumentando la eficiencia de gestión de contenido en un 30%.',
-      'Ingeniería de pipeline ETL gubernamental que redujo el tiempo de procesamiento manual en un 75%.',
-      'Configuración de sistema de telefonía interna con enrutamiento de llamadas (+25% eficiencia operativa).',
+      'CMS upgrade and government website redesign, increasing content management efficiency by 30%.',
+      'Government ETL pipeline engineering that reduced manual processing time by 75%.',
+      'Internal telephony system configuration with smart call routing (+25% operational efficiency).',
     ],
     stack: ['CMS', 'ETL Pipelines', 'Web Engineering', 'Telephony Systems'],
     links: [
@@ -179,63 +179,63 @@ export const projects = [
   },
   {
     id: 'movement-vault',
-    title: 'Dashboards Administrativos & Rebranding AWS',
+    title: 'Admin Dashboards & AWS Rebranding',
     client: 'Movement Vault',
     category: 'Web & SaaS',
-    impact: 'Despliegue AWS EC2',
+    impact: 'AWS EC2 Deployment',
     summary:
-      'Conversión de sistemas de diseño en Figma hacia landing pages responsivas y paneles de administración desplegados en AWS EC2.',
+      'Conversion of Figma design systems into responsive landing pages and admin dashboards deployed on AWS EC2.',
     highlights: [
-      'Maquetación pixel-perfect desde Figma a landing pages responsivas y dashboards administrativos.',
-      'Despliegue y configuración de entornos de producción en AWS EC2.',
-      'Ejecución del rebranding corporativo actualizando activos digitales e integrando servicios de terceros.',
+      'Pixel-perfect implementation from Figma to responsive landing pages and admin dashboards.',
+      'Production environment setup and deployment on AWS EC2.',
+      'Corporate rebranding execution updating digital assets and integrating third-party services.',
     ],
     stack: ['AWS EC2', 'Figma UI', 'Admin Dashboards', 'Responsive Web'],
     links: [],
   },
   {
     id: 'interactive-estimate-system',
-    title: 'Sistema Interactivo de Cotizaciones Web',
-    client: 'Cliente Upwork (5.0★)',
+    title: 'Interactive Web Estimate System',
+    client: 'Upwork Client (5.0★)',
     category: 'Upwork Dev',
     impact: '5.0★ Upwork',
     summary:
-      'Aplicación web interactiva para representantes de ventas con búsqueda de direcciones y generación dinámica de estimaciones en tiempo real.',
+      'Interactive web application for sales reps featuring address lookup and real-time dynamic estimate generation.',
     highlights: [
-      'Flujo interactivo optimizado para velocidad y conversión en reuniones comerciales.',
-      'Búsqueda de direcciones y cálculo dinámico de presupuestos directamente en el navegador.',
-      'Calificado con 5.0★ en Upwork destacando estructura, velocidad y experiencia de usuario.',
+      'Interactive workflow optimized for speed and conversion during sales calls.',
+      'Address search and dynamic quote calculations directly in the browser.',
+      'Rated 5.0★ on Upwork highlighting structure, speed, and user experience.',
     ],
     stack: ['HTML5', 'CSS3', 'JavaScript', 'jQuery', 'Bootstrap'],
     links: [],
   },
   {
     id: 'hex-powerapps',
-    title: 'Sistema Corporativo de Compras HEX',
+    title: 'HEX Enterprise Purchasing System',
     client: 'HEX',
-    category: 'Gobierno & Enterprise',
-    impact: '-30% procesamiento',
+    category: 'Gov & Enterprise',
+    impact: '-30% processing time',
     summary:
-      'Desarrollo de sistema empresarial de compras en Power Apps para digitalizar aprobaciones y acelerar flujos internos.',
+      'Enterprise purchasing system built with Power Apps to digitize approvals and streamline internal workflows.',
     highlights: [
-      'Digitalización del flujo completo de solicitudes y órdenes de compra corporativas.',
-      'Reducción del 30% en tiempos de procesamiento operativo.',
-      'Complementado con QA en flujos de IA (GoodUnited, -35% defectos) y rediseño móvil (Eazdrop).',
+      'End-to-end digitization of corporate purchase requisitions and orders.',
+      '30% reduction in operational processing time.',
+      'Complemented by AI workflow QA (GoodUnited, -35% defects) and mobile redesign (Eazdrop).',
     ],
     stack: ['Power Apps', 'Workflow Automation', 'QA Testing', 'AI Workflows'],
     links: [],
   },
   {
     id: 'centrosur-apis',
-    title: 'APIs RESTful & Curación de Datos',
+    title: 'RESTful APIs & Data Curation',
     client: 'Empresa Eléctrica Regional Centro Sur',
-    category: 'Gobierno & Enterprise',
+    category: 'Gov & Enterprise',
     impact: 'Enterprise SQL APIs',
     summary:
-      'Desarrollo de servicios RESTful y depuración estructural de bases de datos empresariales para el sector eléctrico regional.',
+      'Development of RESTful services and structural curation of enterprise databases for the regional electric utility.',
     highlights: [
-      'Implementación de APIs RESTful para integración de sistemas internos.',
-      'Limpieza, curación y normalización de conjuntos de datos empresariales en SQL.',
+      'Implementation of RESTful APIs for internal systems integration.',
+      'Cleaning, curation, and normalization of enterprise SQL datasets.',
     ],
     stack: ['RESTful APIs', 'SQL', 'Data Curation'],
     links: [{ label: 'centrosur.gob.ec', url: 'https://www.centrosur.gob.ec/' }],
@@ -251,7 +251,7 @@ export const upworkReviews = [
     quote:
       'Michael is on a completely different level... creates experiences... understands flow, structure, speed, and how everything ties together.',
     highlight:
-      'Aplicación web a medida para representantes de ventas con búsqueda de direcciones y lanzamiento dinámico de cotizaciones interactivas.',
+      'Custom web application for sales reps with address lookup and dynamic interactive quote generation.',
     skills: ['HTML5', 'CSS3', 'JavaScript', 'jQuery', 'Bootstrap'],
   },
   {
@@ -262,7 +262,7 @@ export const upworkReviews = [
     quote:
       'Michael was 100% reliable and could actually complete the tasks... Super quick, communicative, and easy to work with.',
     highlight:
-      'Actualización de analítica, integración de videos y enlaces de Discord, y correcciones de UI en páginas principales y de gaming.',
+      'Analytics updates, video embeds, Discord link integrations, and UI fixes across main and gaming pages.',
     skills: ['WordPress', 'Website Redesign', 'Theme Customization'],
   },
   {
@@ -273,7 +273,7 @@ export const upworkReviews = [
     quote:
       'Provided extremely detailed testing, with very fast turn around time, and a point by point breakdown... highly recommend!',
     highlight:
-      'Reporte técnico punto por punto con recomendaciones específicas para refinar mecánicas de juego y balance en Steam.',
+      'Point-by-point technical QA report with targeted recommendations to refine gameplay mechanics and balance on Steam.',
     skills: ['PC Game Testing', 'Steam Platform', 'Technical Reports'],
   },
   {
@@ -284,7 +284,7 @@ export const upworkReviews = [
     quote:
       'Michael brought up interesting UX/UI design ideas that will be very helpful for developing effective and safe future health AI systems.',
     highlight:
-      'Evaluación de prototipos de IA (LLM) para salud, wireframing y recomendaciones de UX transparente y segura.',
+      'Evaluation of healthcare AI (LLM) prototypes, wireframing, and recommendations for transparent, safe UX.',
     skills: ['AI-Assisted UX', 'UX Research', 'Prototyping'],
   },
   {
@@ -295,7 +295,7 @@ export const upworkReviews = [
     quote:
       "Such a pleasant working experience with Michael! Will be back i'm sure with more help from him!",
     highlight:
-      'Configuración y optimización de overlays web HTML/CSS personalizados dentro del entorno Streamlabs OBS.',
+      'Setup and optimization of custom HTML/CSS web overlays inside the Streamlabs OBS environment.',
     skills: ['HTML/CSS', 'Streamlabs OBS', 'Overlay Integration'],
   },
   {
@@ -306,7 +306,7 @@ export const upworkReviews = [
     quote:
       'Michael was an absolute champion... highly accountable, a great communicator, and put 110% into giving the best work.',
     highlight:
-      'Resolución rigurosa de conjuntos de problemas lógicos basados en patrones con alta precisión analítica.',
+      'Rigorous resolution of pattern-based logic problem sets with high analytical precision.',
     skills: ['Logic & Patterns', 'Algebra', 'Analytical Problem Solving'],
   },
   {
@@ -317,7 +317,7 @@ export const upworkReviews = [
     quote:
       'Michael delivered the task with the speed of light (literally). Very good work...',
     highlight:
-      'Pruebas rápidas y retroalimentación cualitativa de usabilidad en aplicaciones móviles iOS impulsadas por IA.',
+      'Rapid testing and qualitative usability feedback for AI-powered iOS mobile applications.',
     skills: ['iOS Testing', 'User Flow Feedback', 'Screen Recording'],
   },
   {
@@ -328,7 +328,7 @@ export const upworkReviews = [
     quote:
       'Michael is a great guy, easy to work with and he replies very fast!',
     highlight:
-      'Auditoría rápida de interfaz de tienda online e interacciones de soporte al cliente.',
+      'Rapid audit of online storefront UI and customer support interactions.',
     skills: ['E-commerce UX', 'Customer Service QA'],
   },
   {
@@ -338,7 +338,7 @@ export const upworkReviews = [
     rating: 5.0,
     quote: 'Great working with Michael.',
     highlight:
-      'Pruebas multiplataforma en software PDF con formularios complejos y archivos grandes, reportando issues detallados en GitHub con logs y evidencia.',
+      'Cross-platform testing of PDF software with complex forms and large files, filing detailed GitHub issues with logs and evidence.',
     skills: ['Desktop QA', 'GitHub Issues', 'Edge-case Testing'],
   },
   {
@@ -348,7 +348,7 @@ export const upworkReviews = [
     rating: null,
     quote: null,
     highlight:
-      'Sesiones diarias de 2 horas ejecutando QA funcional y de usabilidad continua para una plataforma social en iOS y Android.',
+      'Daily 2-hour sessions executing continuous functional and usability QA for a social platform on iOS and Android.',
     skills: ['Mobile QA', 'iOS & Android', 'Manual Testing'],
   },
   {
@@ -358,7 +358,7 @@ export const upworkReviews = [
     rating: null,
     quote: null,
     highlight:
-      'Evaluación end-to-end del recorrido de usuario (onboarding, lecciones y ejercicios) con reportes estructurados de fricción UX.',
+      'End-to-end user journey evaluation (onboarding, lessons, and exercises) with structured UX friction reports.',
     skills: ['Usability Testing', 'Functional QA', 'Friction Analysis'],
   },
   {
@@ -368,7 +368,7 @@ export const upworkReviews = [
     rating: null,
     quote: null,
     highlight:
-      'Instalación en iOS vía TestFlight, navegación de flujos, grabación de sesiones y entregas de mejoras accionables de experiencia.',
+      'iOS installation via TestFlight, flow navigation, session recordings, and actionable UX improvement reports.',
     skills: ['TestFlight', 'iOS Testing', 'User Feedback'],
   },
 ]
@@ -377,37 +377,37 @@ export const experienceTimeline = [
   {
     role: 'Full Stack Lead Developer & IT Specialist',
     org: 'InduCafexporto SAS · Cuenca, Ecuador',
-    period: 'Nov 2024 – Presente',
+    period: 'Nov 2024 – Present',
     bullets: [
-      'Arquitectura de red IoT en tiempo real (-90% monitoreo manual).',
-      'Plataforma SaaS web de telemetría (-50% uso de recursos) y app móvil de cultivos (+75% eficiencia).',
+      'Architected a real-time IoT sensor network (-90% manual monitoring).',
+      'Built a SaaS telemetry web platform (-50% resource usage) and crop monitoring mobile app (+75% efficiency).',
     ],
   },
   {
     role: 'Freelance Software Engineer & Web Developer',
-    org: 'OryxDev / Upwork · Remoto Global',
-    period: 'Abr 2022 – Presente',
+    org: 'OryxDev / Upwork · Global Remote',
+    period: 'Apr 2022 – Present',
     bullets: [
-      'Rediseño Prismic para AddressHate/DHR (+40% UX) y e-commerce completo para GiftLabBA.',
-      'Sistema de compras Power Apps para HEX (-30% tiempo) y QA en flujos AI de GoodUnited (-35% defectos).',
+      'Delivered Prismic redesign for AddressHate/DHR (+40% UX) and a full-stack e-commerce platform for GiftLabBA.',
+      'Built Power Apps purchasing system for HEX (-30% time) and led AI workflow QA for GoodUnited (-35% defects).',
     ],
   },
   {
     role: 'Full-Stack Engineer Intern',
-    org: 'Movement Vault · Remoto',
+    org: 'Movement Vault · Remote',
     period: 'Mar 2025 – Feb 2026',
     bullets: [
-      'Conversión de diseños Figma a landing pages responsivas y admin dashboards en AWS EC2.',
-      'Ejecución de rebranding e integración de servicios externos.',
+      'Converted Figma designs into responsive landing pages and admin dashboards deployed on AWS EC2.',
+      'Executed corporate rebranding and integrated third-party services.',
     ],
   },
   {
     role: 'Full Stack Developer & Hardware Specialist',
     org: 'TaurusTech · Cuenca, Ecuador',
-    period: 'Feb 2025 – Dic 2025',
+    period: 'Feb 2025 – Dec 2025',
     bullets: [
-      'Actualización de CMS y sitios gubernamentales (+30% eficiencia) y pipeline ETL (-75% procesamiento manual).',
-      'Configuración de telefonía interna con enrutamiento (+25% eficiencia operativa).',
+      'Upgraded CMS and government websites (+30% efficiency) and engineered an ETL pipeline (-75% manual processing).',
+      'Configured internal telephony with call routing (+25% operational efficiency).',
     ],
   },
 ]
@@ -416,5 +416,5 @@ export const honors = [
   'Valedictorian (2025)',
   "Dean's List (2023 – 2025)",
   'Academic Excellence Awards (2016 – 2023)',
-  'FabLab: Agendamiento 3D & Órtesis de bajo costo',
+  'FabLab: 3D Scheduling & Low-Cost Orthotics',
 ]

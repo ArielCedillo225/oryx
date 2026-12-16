@@ -36,7 +36,7 @@ export default function ProjectModal({ project, onClose }) {
             type="button"
             className="modal-close"
             onClick={onClose}
-            aria-label="Cerrar detalle de proyecto"
+            aria-label="Close project details"
           >
             <X size={18} />
           </button>
@@ -69,16 +69,16 @@ export default function ProjectModal({ project, onClose }) {
               rel="noreferrer"
               className="btn btn-primary btn-sm"
             >
-              Visitar {link.label}
+              Visit {link.label}
               <ExternalLink size={15} />
             </a>
           ))}
           <a
-            href="#contacto"
+            href="#contact"
             className="btn btn-secondary btn-sm"
             onClick={onClose}
           >
-            Cotizar proyecto similar
+            Request a similar project
             <ArrowRight size={15} />
           </a>
         </div>
