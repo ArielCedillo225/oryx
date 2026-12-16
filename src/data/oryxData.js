@@ -87,7 +87,7 @@ export const projectCategories = [
   'E-Commerce',
   'IoT & Data',
   'Gov & Enterprise',
-  'Upwork Dev',
+  'QA',
 ]
 
 export const projects = [
@@ -197,7 +197,7 @@ export const projects = [
     id: 'interactive-estimate-system',
     title: 'Interactive Web Estimate System',
     client: 'Upwork Client (5.0★)',
-    category: 'Upwork Dev',
+    category: 'Web & SaaS',
     impact: '5.0★ Upwork',
     summary:
       'Interactive web application for sales reps featuring address lookup and real-time dynamic estimate generation.',
@@ -210,8 +210,24 @@ export const projects = [
     links: [],
   },
   {
+    id: 'easy-site-cleanup',
+    title: 'Easy Site Cleanup & Redesign',
+    client: 'PalmTreeJames · Upwork (5.0★)',
+    category: 'Web & SaaS',
+    impact: '5.0★ Upwork',
+    summary:
+      'WordPress site cleanup, analytics updates, video and Discord integrations, and UI refinements across main and gaming pages.',
+    highlights: [
+      'Updated analytics tracking and integrated embedded videos and Discord community links.',
+      'Implemented UI and layout fixes across primary landing and gaming pages.',
+      'Rated 5.0★ on Upwork for 100% reliability, fast turnaround, and clear communication.',
+    ],
+    stack: ['WordPress', 'Website Redesign', 'Theme Customization', 'UI Fixes'],
+    links: [{ label: 'palmtreejames.com', url: 'https://palmtreejames.com/' }],
+  },
+  {
     id: 'hex-powerapps',
-    title: 'HEX Enterprise Purchasing System',
+    title: 'Enterprise Purchasing System',
     client: 'HEX',
     category: 'Gov & Enterprise',
     impact: '-30% processing time',
@@ -239,6 +255,86 @@ export const projects = [
     ],
     stack: ['RESTful APIs', 'SQL', 'Data Curation'],
     links: [{ label: 'centrosur.gob.ec', url: 'https://www.centrosur.gob.ec/' }],
+  },
+  {
+    id: 'goodunited-ai-qa',
+    title: 'AI Workflow QA Engineering',
+    client: 'GoodUnited',
+    category: 'QA',
+    impact: '-35% defects',
+    summary:
+      'Quality assurance and end-to-end validation of AI-driven conversational workflows, reducing production defects by 35%.',
+    highlights: [
+      'Designed and executed regression and edge-case test suites for AI-powered user flows.',
+      'Reduced production defects by 35% through structured bug triage and reproducible issue reports.',
+      'Collaborated with engineering teams to validate prompt behavior and conversational reliability.',
+    ],
+    stack: ['AI Workflows', 'QA Testing', 'Regression Testing', 'Bug Triage'],
+    links: [],
+  },
+  {
+    id: 'steam-game-qa',
+    title: 'Video Game QA — Puzzle Game on Steam',
+    client: 'Upwork Client (5.0★)',
+    category: 'QA',
+    impact: '5.0★ Upwork',
+    summary:
+      'Comprehensive PC game QA testing on Steam with a point-by-point technical breakdown of mechanics, balance, and edge cases.',
+    highlights: [
+      'Executed thorough gameplay, progression, and edge-case testing on Steam.',
+      'Delivered a structured point-by-point technical report with actionable balance recommendations.',
+      'Rated 5.0★ on Upwork for fast turnaround and depth of analysis.',
+    ],
+    stack: ['PC Game Testing', 'Steam Platform', 'Technical Reports', 'Edge-case QA'],
+    links: [],
+  },
+  {
+    id: 'desktop-pdf-qa',
+    title: 'Desktop PDF Application QA',
+    client: 'Upwork Client (5.0★)',
+    category: 'QA',
+    impact: '5.0★ Upwork',
+    summary:
+      'Cross-platform desktop QA for a PDF tool handling complex forms and large files, with detailed GitHub issue reporting.',
+    highlights: [
+      'Tested complex interactive PDF forms, large document rendering, and edge-case failure modes.',
+      'Filed structured GitHub issues with reproduction steps, diagnostic logs, and visual evidence.',
+      'Rated 5.0★ on Upwork for thoroughness and clarity.',
+    ],
+    stack: ['Desktop QA', 'GitHub Issues', 'Edge-case Testing', 'Diagnostic Logs'],
+    links: [],
+  },
+  {
+    id: 'mobile-beta-qa',
+    title: 'Mobile QA — iOS, Android & TestFlight',
+    client: 'AI, Social & Beta Mobile Apps',
+    category: 'QA',
+    impact: 'iOS & Android QA',
+    summary:
+      'Continuous functional, beta, and usability QA across iOS (TestFlight) and Android applications, including AI-powered and social platforms.',
+    highlights: [
+      'Executed daily functional and usability QA sessions across iOS and Android devices.',
+      'Conducted TestFlight beta installations, flow navigation, and annotated screen recordings.',
+      'Delivered rapid qualitative usability feedback and actionable UX improvements.',
+    ],
+    stack: ['Mobile QA', 'iOS & Android', 'TestFlight', 'Screen Recording'],
+    links: [],
+  },
+  {
+    id: 'ux-usability-qa',
+    title: 'UX & Usability QA — E-Commerce & EdTech',
+    client: 'Online Store & Language Platforms',
+    category: 'QA',
+    impact: 'End-to-End UX QA',
+    summary:
+      'End-to-end user journey and usability audits covering onboarding, learning flows, storefront interfaces, and customer support interactions.',
+    highlights: [
+      'Evaluated full user journeys including onboarding, lessons, exercises, and checkout flows.',
+      'Produced structured UX friction reports with prioritized usability recommendations.',
+      'Audited online storefront UI responsiveness and customer service workflows.',
+    ],
+    stack: ['Usability Testing', 'Functional QA', 'E-commerce UX', 'Friction Analysis'],
+    links: [],
   },
 ]
 
@@ -340,36 +436,6 @@ export const upworkReviews = [
     highlight:
       'Cross-platform testing of PDF software with complex forms and large files, filing detailed GitHub issues with logs and evidence.',
     skills: ['Desktop QA', 'GitHub Issues', 'Edge-case Testing'],
-  },
-  {
-    id: 'upwork-2',
-    title: 'QA Tester for Social App',
-    contractType: 'Hourly · Mobile QA (iOS & Android)',
-    rating: null,
-    quote: null,
-    highlight:
-      'Daily 2-hour sessions executing continuous functional and usability QA for a social platform on iOS and Android.',
-    skills: ['Mobile QA', 'iOS & Android', 'Manual Testing'],
-  },
-  {
-    id: 'upwork-7',
-    title: 'Language Platform Usability & UX Tester',
-    contractType: 'Fixed-Price · UX & Functional QA',
-    rating: null,
-    quote: null,
-    highlight:
-      'End-to-end user journey evaluation (onboarding, lessons, and exercises) with structured UX friction reports.',
-    skills: ['Usability Testing', 'Functional QA', 'Friction Analysis'],
-  },
-  {
-    id: 'upwork-5',
-    title: 'Mobile App Beta Tester (TestFlight)',
-    contractType: 'Fixed-Price · iOS Beta QA',
-    rating: null,
-    quote: null,
-    highlight:
-      'iOS installation via TestFlight, flow navigation, session recordings, and actionable UX improvement reports.',
-    skills: ['TestFlight', 'iOS Testing', 'User Feedback'],
   },
 ]
 

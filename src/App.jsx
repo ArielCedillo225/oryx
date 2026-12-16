@@ -49,7 +49,6 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [activeProject, setActiveProject] = useState(null)
-  const [reviewFilter, setReviewFilter] = useState('rated')
   const [formState, setFormState] = useState({
     name: '',
     email: '',
@@ -63,12 +62,7 @@ export default function App() {
       ? projects
       : projects.filter((project) => project.category === selectedCategory)
 
-  const displayedReviews =
-    reviewFilter === 'rated'
-      ? upworkReviews.filter((item) => item.rating === 5.0)
-      : upworkReviews
-
-  const ratedCount = upworkReviews.filter((item) => item.rating === 5.0).length
+  const ratedCount = upworkReviews.length
 
   const handleFormSubmit = (e) => {
     e.preventDefault()
@@ -360,23 +354,6 @@ export default function App() {
                   overlays, AI UX/UI, and software QA.
                 </p>
               </div>
-
-              <div className="filter-bar" style={{ marginBottom: 0 }}>
-                <button
-                  type="button"
-                  className={`filter-pill ${reviewFilter === 'rated' ? 'active' : ''}`}
-                  onClick={() => setReviewFilter('rated')}
-                >
-                  5.0★ Reviews ({ratedCount})
-                </button>
-                <button
-                  type="button"
-                  className={`filter-pill ${reviewFilter === 'all' ? 'active' : ''}`}
-                  onClick={() => setReviewFilter('all')}
-                >
-                  All Contracts ({upworkReviews.length})
-                </button>
-              </div>
             </div>
 
             <div className="upwork-banner">
@@ -411,7 +388,7 @@ export default function App() {
             </div>
 
             <div className="reviews-grid">
-              {displayedReviews.map((review) => (
+              {upworkReviews.map((review) => (
                 <article key={review.id} className="review-card">
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                     <div className="review-header">
@@ -419,21 +396,15 @@ export default function App() {
                         <h3 className="review-title">{review.title}</h3>
                         <div className="review-type">{review.contractType}</div>
                       </div>
-                      {review.rating ? (
-                        <span className="review-badge">
-                          <Star size={12} fill="#FBBF24" stroke="#FBBF24" />
-                          {review.rating.toFixed(1)}
-                        </span>
-                      ) : (
-                        <span className="review-badge review-badge-contract">Verified</span>
-                      )}
+                      <span className="review-badge">
+                        <Star size={12} fill="#FBBF24" stroke="#FBBF24" />
+                        {review.rating.toFixed(1)}
+                      </span>
                     </div>
 
-                    {review.quote && (
-                      <blockquote className="review-quote" style={{ margin: 0 }}>
-                        “{review.quote}”
-                      </blockquote>
-                    )}
+                    <blockquote className="review-quote" style={{ margin: 0 }}>
+                      “{review.quote}”
+                    </blockquote>
 
                     <p className="review-highlight">{review.highlight}</p>
                   </div>
