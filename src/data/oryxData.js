@@ -270,7 +270,7 @@ export const projects = [
       'Collaborated with engineering teams to validate prompt behavior and conversational reliability.',
     ],
     stack: ['AI Workflows', 'QA Testing', 'Regression Testing', 'Bug Triage'],
-    links: [],
+    links: [{ label: 'goodunited.io', url: 'https://www.goodunited.io/' }],
   },
   {
     id: 'steam-game-qa',
@@ -478,9 +478,37 @@ export const experienceTimeline = [
   },
 ]
 
-export const honors = [
-  'Valedictorian (2025)',
-  "Dean's List (2023 – 2025)",
-  'Academic Excellence Awards (2016 – 2023)',
-  'FabLab: 3D Scheduling & Low-Cost Orthotics',
+export const founders = [
+  {
+    id: 'michael-padilla',
+    name: 'Michael Padilla',
+    role: 'Co-Founder & Full Stack Lead Developer',
+    education: 'B.S. in Computer Science · CUNY Hunter College (GPA 3.86)',
+    summary:
+      'Full Stack Lead Developer with a strong foundation in Computer Science and Software Development. Specializes in scalable React & Node.js applications, SaaS telemetry platforms, AWS EC2 deployments, ETL data pipelines, and AI workflow QA.',
+    highlights: [
+      "CUNY Hunter College Dean's List (2023 – 2025)",
+      'Award for Most Innovative Software Project (ISTA)',
+      'Certifications: CodePath Intro to Cybersecurity & Linux Essentials',
+      'Led IoT telemetry SaaS (-90% manual monitoring) & AWS EC2 deployments',
+    ],
+    skills: ['React', 'Node.js', 'TypeScript', 'Python', 'AWS EC2', 'MongoDB', 'Docker', 'Prismic'],
+    link: { label: 'mikadifo.com', url: 'https://mikadifo.com' },
+  },
+  {
+    id: 'angel-cedillo',
+    name: 'Angel Cedillo',
+    role: 'Co-Founder & Full Stack Software Engineer',
+    education: 'B.S. in Software Engineering · Universidad Católica de Cuenca',
+    summary:
+      'Software Engineering graduate and Valedictorian focused on full-stack web and mobile architectures, IoT sensor platforms, enterprise APIs, data cleanup, and manual QA testing for AI and mobile products.',
+    highlights: [
+      'Valedictorian — Universidad Católica de Cuenca (2025)',
+      'Academic Excellence Awards (2016 – 2023)',
+      'FabLab: 3D printer scheduling system & recycled 3D-printed prosthetics/orthotics',
+      'Enterprise APIs & data curation (Centro Sur) and mobile/AI QA (GoodUnited, Eazdrop)',
+    ],
+    skills: ['React', 'Next.js', 'Spring Boot', 'Flutter', 'Python', 'PostgreSQL', 'Power Apps', 'Docker'],
+    link: { label: 'github.com/arielcedillo225', url: 'https://github.com/arielcedillo225' },
+  },
 ]

@@ -21,8 +21,8 @@ import ProjectModal from './components/ProjectModal'
 import {
   companyInfo,
   experienceTimeline,
+  founders,
   heroMetrics,
-  honors,
   projectCategories,
   projects,
   services,
@@ -48,6 +48,7 @@ const navLinks = [
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [selectedCategory, setSelectedCategory] = useState('All')
+  const [showAllProjects, setShowAllProjects] = useState(false)
   const [activeProject, setActiveProject] = useState(null)
   const [formState, setFormState] = useState({
     name: '',
@@ -62,7 +63,10 @@ export default function App() {
       ? projects
       : projects.filter((project) => project.category === selectedCategory)
 
-  const ratedCount = upworkReviews.length
+  const visibleProjects =
+    selectedCategory === 'All' && !showAllProjects
+      ? filteredProjects.slice(0, 6)
+      : filteredProjects
 
   const handleFormSubmit = (e) => {
     e.preventDefault()
@@ -285,7 +289,10 @@ export default function App() {
                   role="tab"
                   aria-selected={selectedCategory === category}
                   className={`filter-pill ${selectedCategory === category ? 'active' : ''}`}
-                  onClick={() => setSelectedCategory(category)}
+                  onClick={() => {
+                    setSelectedCategory(category)
+                    setShowAllProjects(false)
+                  }}
                 >
                   {category}
                 </button>
@@ -293,7 +300,7 @@ export default function App() {
             </div>
 
             <div className="projects-grid">
-              {filteredProjects.map((project) => (
+              {visibleProjects.map((project) => (
                 <article key={project.id} className="project-card">
                   <div>
                     <div className="project-top">
@@ -339,6 +346,21 @@ export default function App() {
                 </article>
               ))}
             </div>
+
+            {selectedCategory === 'All' && filteredProjects.length > 6 && (
+              <div className="projects-more-row">
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => setShowAllProjects((prev) => !prev)}
+                >
+                  {showAllProjects
+                    ? 'Show less'
+                    : `View all (${filteredProjects.length})`}
+                  <ArrowRight size={16} />
+                </button>
+              </div>
+            )}
           </div>
         </section>
 
@@ -373,17 +395,22 @@ export default function App() {
 
               <div className="upwork-meta-stats">
                 <div className="upwork-stat">
-                  <strong>{ratedCount} / {ratedCount}</strong>
-                  <span>5.0★ rated reviews</span>
-                </div>
-                <div className="upwork-stat">
-                  <strong>{upworkReviews.length}</strong>
-                  <span>Contracts delivered</span>
+                  <strong>30</strong>
+                  <span>Jobs delivered</span>
                 </div>
                 <div className="upwork-stat">
                   <strong>100%</strong>
                   <span>Reliability &amp; delivery</span>
                 </div>
+                <a
+                  href="https://www.upwork.com/freelancers/~01597e241e0ac0894f"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-secondary btn-sm"
+                >
+                  Upwork Profile
+                  <ExternalLink size={15} />
+                </a>
               </div>
             </div>
 
@@ -429,55 +456,80 @@ export default function App() {
               <div className="section-kicker">About OryxDev</div>
               <h2 className="section-title">Engineering driven by real outcomes</h2>
               <p className="section-desc">
-                OryxDev was founded from {companyInfo.founder}&apos;s experience building production
-                software for startups, agro-industrial IoT, e-commerce, and the public sector.
+                OryxDev was founded by Michael Padilla and Angel Cedillo, combining full-stack
+                engineering, IoT telemetry, cloud infrastructure, and QA expertise for startups,
+                e-commerce, and public-sector clients.
               </p>
             </div>
 
-            <div className="about-grid">
-              <div className="founder-card">
-                <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                  <OryxLogo size={52} />
-                  <div>
-                    <h3 style={{ fontSize: '1.3rem' }}>{companyInfo.founder}</h3>
-                    <p style={{ color: 'var(--cyan)', fontSize: '0.9rem', fontWeight: 600 }}>
-                      {companyInfo.role}
-                    </p>
+            <div className="founders-grid">
+              {founders.map((founder) => (
+                <article key={founder.id} className="founder-card">
+                  <div className="founder-header">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                      <OryxLogo size={48} />
+                      <div>
+                        <h3 style={{ fontSize: '1.3rem' }}>{founder.name}</h3>
+                        <p style={{ color: 'var(--cyan)', fontSize: '0.9rem', fontWeight: 600 }}>
+                          {founder.role}
+                        </p>
+                      </div>
+                    </div>
+
+                    {founder.link && (
+                      <a
+                        href={founder.link.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-ext-link"
+                      >
+                        {founder.link.label}
+                        <ExternalLink size={14} />
+                      </a>
+                    )}
                   </div>
-                </div>
 
-                <p style={{ color: 'var(--gray)', fontSize: '0.95rem', lineHeight: 1.7 }}>
-                  Relentless focus on code clarity, delivery speed, and user experience—spanning IoT
-                  platforms and REST APIs to web redesigns and quality assurance for AI-powered
-                  products.
-                </p>
+                  <p className="founder-education">{founder.education}</p>
 
-                <div className="honors-list">
-                  {honors.map((honor) => (
-                    <div key={honor} className="honor-item">
-                      <Award size={17} />
-                      <span>{honor}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                  <p style={{ color: 'var(--gray)', fontSize: '0.94rem', lineHeight: 1.7 }}>
+                    {founder.summary}
+                  </p>
 
-              <div className="timeline">
-                {experienceTimeline.map((item) => (
-                  <article key={`${item.org}-${item.period}`} className="timeline-item">
-                    <div className="timeline-top">
-                      <h3 className="timeline-role">{item.role}</h3>
-                      <span className="timeline-period">{item.period}</span>
-                    </div>
-                    <div className="timeline-org">{item.org}</div>
-                    <ul className="timeline-bullets">
-                      {item.bullets.map((bullet) => (
-                        <li key={bullet}>{bullet}</li>
-                      ))}
-                    </ul>
-                  </article>
-                ))}
-              </div>
+                  <div className="honors-list">
+                    {founder.highlights.map((item) => (
+                      <div key={item} className="honor-item">
+                        <Award size={17} />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="chip-list">
+                    {founder.skills.map((skill) => (
+                      <span key={skill} className="chip">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="timeline-grid">
+              {experienceTimeline.map((item) => (
+                <article key={`${item.org}-${item.period}`} className="timeline-item">
+                  <div className="timeline-top">
+                    <h3 className="timeline-role">{item.role}</h3>
+                    <span className="timeline-period">{item.period}</span>
+                  </div>
+                  <div className="timeline-org">{item.org}</div>
+                  <ul className="timeline-bullets">
+                    {item.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
             </div>
           </div>
         </section>
