@@ -47,7 +47,7 @@ const navLinks = [
 
 const CONTACT_API_URL =
   import.meta.env.VITE_CONTACT_API_URL ||
-  'https://oryx-contact-form.us-oryx-dev.workers.dev/'
+  'https://oryx-contact-form.us-oryx-dev.workers.dev/send-form'
 const CONTACT_API_TOKEN =
   import.meta.env.VITE_CONTACT_API_TOKEN ||
   'b34a3b88683332ca0c84df5be472be612981342c264a682e7f0a94a4f4618d26'
