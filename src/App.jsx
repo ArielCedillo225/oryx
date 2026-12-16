@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import {
+  AlertCircle,
   ArrowRight,
   Award,
   CheckCircle2,
   Code2,
   Cpu,
   ExternalLink,
+  Loader2,
   Mail,
   MapPin,
   Menu,
@@ -43,6 +45,32 @@ const navLinks = [
   { label: 'Contact', href: '#contact' },
 ]
 
+const CONTACT_API_URL =
+  import.meta.env.VITE_CONTACT_API_URL ||
+  'https://oryx-contact-form.us-oryx-dev.workers.dev/'
+const CONTACT_API_TOKEN =
+  import.meta.env.VITE_CONTACT_API_TOKEN ||
+  'b34a3b88683332ca0c84df5be472be612981342c264a682e7f0a94a4f4618d26'
+const RECAPTCHA_SITE_KEY =
+  import.meta.env.VITE_RECAPTCHA_SITE_KEY ||
+  '6LfCZEkuAAAAAOHUuXY_n0Wjl2-2rNmoxpCoYu72'
+
+function getRecaptchaToken(action = 'contact_form') {
+  return new Promise((resolve, reject) => {
+    if (typeof window === 'undefined' || !window.grecaptcha) {
+      reject(new Error('reCAPTCHA failed to load. Please refresh and try again.'))
+      return
+    }
+
+    window.grecaptcha.ready(() => {
+      window.grecaptcha
+        .execute(RECAPTCHA_SITE_KEY, { action })
+        .then(resolve)
+        .catch(() => reject(new Error('reCAPTCHA verification failed. Please try again.')))
+    })
+  })
+}
+
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [selectedCategory, setSelectedCategory] = useState('All')
@@ -54,7 +82,8 @@ export default function App() {
     service: 'Web & SaaS Development',
     message: '',
   })
-  const [formSubmitted, setFormSubmitted] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [formStatus, setFormStatus] = useState(null)
 
   const filteredProjects =
     selectedCategory === 'All'
@@ -66,15 +95,63 @@ export default function App() {
       ? filteredProjects.slice(0, 6)
       : filteredProjects
 
-  const handleFormSubmit = (e) => {
+  const handleFormSubmit = async (e) => {
     e.preventDefault()
-    setFormSubmitted(true)
-    setFormState({
-      name: '',
-      email: '',
-      service: 'Web & SaaS Development',
-      message: '',
-    })
+    if (isSubmitting) return
+
+    setFormStatus(null)
+    setIsSubmitting(true)
+
+    try {
+      const captchaToken = await getRecaptchaToken('contact_form')
+
+      const res = await fetch(CONTACT_API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-form-token': CONTACT_API_TOKEN,
+          'captcha-token': captchaToken,
+        },
+        body: JSON.stringify({
+          name: formState.name.trim(),
+          email: formState.email.trim(),
+          message: `[Project Type: ${formState.service}]\n\n${formState.message.trim()}`,
+        }),
+      })
+
+      if (!res.ok) {
+        let errorMsg = 'Could not send your message. Please try again.'
+        try {
+          const data = await res.json()
+          if (data?.error || data?.message) {
+            errorMsg = data.error || data.message
+          }
+        } catch {
+          // ignore non-JSON error body
+        }
+        throw new Error(errorMsg)
+      }
+
+      setFormStatus({
+        type: 'success',
+        message: `Message sent! We'll get back to you soon. You can also reach us at ${companyInfo.email}.`,
+      })
+      setFormState({
+        name: '',
+        email: '',
+        service: 'Web & SaaS Development',
+        message: '',
+      })
+    } catch (err) {
+      setFormStatus({
+        type: 'error',
+        message:
+          err?.message ||
+          `Something went wrong. Please email us directly at ${companyInfo.email}.`,
+      })
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -632,15 +709,31 @@ export default function App() {
                   />
                 </div>
 
-                <button type="submit" className="btn btn-primary">
-                  Send inquiry
-                  <ArrowRight size={17} />
+                <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 size={17} className="spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      Send inquiry
+                      <ArrowRight size={17} />
+                    </>
+                  )}
                 </button>
 
-                {formSubmitted && (
+                {formStatus?.type === 'success' && (
                   <div className="form-success" role="status">
                     <CheckCircle2 size={18} />
-                    Message received! You can also email us directly at {companyInfo.email}.
+                    <span>{formStatus.message}</span>
+                  </div>
+                )}
+
+                {formStatus?.type === 'error' && (
+                  <div className="form-error" role="alert">
+                    <AlertCircle size={18} />
+                    <span>{formStatus.message}</span>
                   </div>
                 )}
               </form>
